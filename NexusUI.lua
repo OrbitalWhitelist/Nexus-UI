@@ -1550,21 +1550,12 @@ local function bubbleButton(parent, o, link)
         Size = o.Size,
         BackgroundTransparency = 1,
     }, parent)
-    local glow = make("Frame", {
-        Name = "Glow",
-        AnchorPoint = Vector2.new(0.5, 0.5),
-        Position = UDim2.fromScale(0.5, 0.5),
-        Size = UDim2.new(1, 14, 1, 14),
-        BackgroundColor3 = Theme.Accent,
-        BackgroundTransparency = primary and 0.86 or 0.95,
-        BorderSizePixel = 0,
-        ZIndex = 0,
-    }, root)
-    round(glow, PILL)
+    local glow = make("Frame", {Visible = false, Size = UDim2.new(), BackgroundTransparency = 1}, root)
     local scale = make("UIScale", {Scale = 1}, root)
     local body, rim = bubble(root, {
         Class = "TextButton",
         Name = "Body",
+        Radius = UDim.new(0, 10),
         Tint = Theme.Element,
         Gradient = primary and ColorSequence.new(rgb(139, 92, 246))
             or ColorSequence.new(rgb(24, 22, 34)),
@@ -1578,7 +1569,7 @@ local function bubbleButton(parent, o, link)
     })
 
     local sheen = make("Frame", {Visible = false, Size = UDim2.fromScale(1, 1), BackgroundColor3 = WHITE, BorderSizePixel = 0, ZIndex = 0}, body)
-    round(sheen, PILL)
+    round(sheen, 10)
     local sheenGradient = make("UIGradient", {
         Rotation = 18,
         Offset = Vector2.new(-1, 0),
@@ -2001,18 +1992,20 @@ function Library:CreateWindow(options)
             Size = UDim2.fromOffset(30, 30),
         })
     else
-        local logo = drawIcon(topbar, options.Icon or "zap", 20, WHITE)
+        local tile = make("Frame", {AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(32, TOP / 2), Size = UDim2.fromOffset(32, 32), BackgroundColor3 = Theme.Accent, BackgroundTransparency = 0.84, BorderSizePixel = 0}, topbar)
+        round(tile, 10)
+        outline(tile, Theme.Accent, 0.6, 1)
+        local logo = drawIcon(topbar, options.Icon or "zap", 18, Theme.AccentLight)
         logo.Holder.Position = UDim2.fromOffset(32, TOP / 2)
     end
-    local title = textLabel(topbar, options.Title or "Window", 14, WHITE, Fonts.Heading)
-    title.Position = UDim2.fromOffset(56, 0)
-    make("UIGradient", {Color = CHROME, Rotation = 0}, title)
-    local titleShine = textShine(title)
+    local title = textLabel(topbar, options.Title or "Window", 15, WHITE, Fonts.Heading)
+    title.Position = UDim2.fromOffset(58, 0)
+    local titleShine = {Play = function() end}
     make("Frame", {
-        Position = UDim2.fromOffset(20, TOP - 1),
-        Size = UDim2.new(1, -40, 0, 1),
-        BackgroundColor3 = WHITE,
-        BackgroundTransparency = 0.93,
+        Position = UDim2.fromOffset(0, TOP - 1),
+        Size = UDim2.new(1, 0, 0, 1),
+        BackgroundColor3 = Theme.Stroke,
+        BackgroundTransparency = 0,
         BorderSizePixel = 0,
     }, main)
 
@@ -2443,7 +2436,7 @@ function Library:CreateWindow(options)
             Name = "Card",
             AnchorPoint = Vector2.new(0.5, 0.5),
             Position = UDim2.fromScale(0.5, 0.5),
-            Size = UDim2.fromOffset(math.min(310, screen().X - 40), 184),
+            Size = UDim2.fromOffset(math.min(330, screen().X - 40), 148),
             Radius = UDim.new(0, 14),
             Tint = rgb(24, 22, 34),
             Alpha = 0.02,
@@ -2455,25 +2448,27 @@ function Library:CreateWindow(options)
         card.Active = true
         local cardScale = make("UIScale", {Scale = 0.86}, card)
 
-        local badge = sphere(card, {
-            AnchorPoint = Vector2.new(0.5, 0),
-            Position = UDim2.new(0.5, 0, 0, 16),
-            Size = UDim2.fromOffset(42, 42),
-            Gradient = opts.Danger and ColorSequence.new(rgb(228, 84, 118)) or ColorSequence.new(rgb(139, 92, 246)),
-        })
-        local badgeIcon = drawIcon(badge, opts.Icon or "triangle-alert", 20, WHITE)
-        badgeIcon.Holder.Position = UDim2.fromScale(0.5, 0.56)
-        badgeIcon.Holder.ZIndex = 5
-
-        local heading = textLabel(card, opts.Title or "Are You Sure?", 12, Theme.Text, Fonts.Heading, Enum.TextXAlignment.Center)
-        heading.Position = UDim2.fromOffset(12, 66)
-        heading.Size = UDim2.new(1, -24, 0, 18)
-        local content = textLabel(card, opts.Content or "", 13, Theme.SubText, Fonts.Body, Enum.TextXAlignment.Center)
-        content.Position = UDim2.fromOffset(18, 88)
-        content.Size = UDim2.new(1, -36, 0, 36)
+        local tone = opts.Danger and rgb(228, 84, 118) or rgb(139, 92, 246)
+        local badge = make("Frame", {
+            Position = UDim2.fromOffset(16, 16),
+            Size = UDim2.fromOffset(34, 34),
+            BackgroundColor3 = tone,
+            BackgroundTransparency = 0.84,
+            BorderSizePixel = 0,
+        }, card)
+        round(badge, 10)
+        outline(badge, tone, 0.55, 1)
+        local badgeIcon = drawIcon(badge, opts.Icon or "triangle-alert", 18, tone)
+        badgeIcon.Holder.Position = UDim2.fromScale(0.5, 0.5)
+        local heading = textLabel(card, opts.Title or "Are You Sure?", 15, Theme.Text, Fonts.Heading)
+        heading.Position = UDim2.fromOffset(62, 15)
+        heading.Size = UDim2.new(1, -78, 0, 18)
+        local content = textLabel(card, opts.Content or "", 13, Theme.SubText, Fonts.Body)
+        content.Position = UDim2.fromOffset(62, 35)
+        content.Size = UDim2.new(1, -78, 0, 34)
         content.TextWrapped = true
         content.TextYAlignment = Enum.TextYAlignment.Top
-        local headingShine = textShine(heading)
+        local headingShine = {Play = function() end}
 
         local closing = false
         local function close(confirmed)
@@ -2502,8 +2497,8 @@ function Library:CreateWindow(options)
         end
 
         bubbleButton(card, {
-            Position = UDim2.new(0, 16, 1, -58),
-            Size = UDim2.new(0.5, -22, 0, 42),
+            Position = UDim2.new(0, 16, 1, -52),
+            Size = UDim2.new(0.5, -22, 0, 36),
             Text = opts.Cancel or "Cancel",
             Tile = false,
             Chevron = false,
@@ -2512,8 +2507,8 @@ function Library:CreateWindow(options)
             end,
         }, dlink)
         bubbleButton(card, {
-            Position = UDim2.new(0.5, 6, 1, -58),
-            Size = UDim2.new(0.5, -22, 0, 42),
+            Position = UDim2.new(0.5, 6, 1, -52),
+            Size = UDim2.new(0.5, -22, 0, 36),
             Text = opts.Confirm or "Confirm",
             Primary = true,
             Tile = false,
@@ -2892,12 +2887,11 @@ function Library:CreateWindow(options)
             Name = "Toast",
             Position = UDim2.new(1.3, 0, 0, 0),
             Size = UDim2.new(1, 0, 0, toastHeight),
-            Radius = UDim.new(0, hasActions and 26 or 22),
+            Radius = UDim.new(0, 10),
             Tint = rgb(24, 22, 34),
             Alpha = 0.02,
-            RimTransparency = 0.6,
-            RimThickness = 1.25,
-            GlossHeight = 0.4,
+            RimTransparency = 0.5,
+            RimThickness = 1,
         })
         local dot = make("Frame", {
             Position = UDim2.fromOffset(10, 10),
@@ -2906,14 +2900,14 @@ function Library:CreateWindow(options)
             BackgroundTransparency = 0.75,
             BorderSizePixel = 0,
         }, toast)
-        round(dot, PILL)
-        local heading = textLabel(toast, "", 10, Theme.Text, Fonts.Heading)
+        round(dot, 8)
+        local heading = textLabel(toast, "", 11, Theme.Text, Fonts.Heading)
         heading.Position = UDim2.fromOffset(44, 7)
         heading.Size = UDim2.new(1, -58, 0, 15)
         local content = textLabel(toast, "", 12, Theme.SubText)
         content.Position = UDim2.fromOffset(44, 22)
         content.Size = UDim2.new(1, -58, 0, 14)
-        local headingShine = textShine(heading)
+        local headingShine = {Play = function() end}
         local bar = make("Frame", {
             Position = UDim2.new(0, 44, 0, 38),
             Size = UDim2.new(1, -66, 0, 2),
@@ -3599,7 +3593,7 @@ function Library:CreateWindow(options)
             opts = type(opts) == "table" and opts or {Name = tostring(opts)}
             local open = opts.Open == true
             local holder = make("Frame", {Name = "Collapsible", BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, LayoutOrder = nextOrder()}, page)
-            make("UIListLayout", {Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder}, holder)
+            make("UIListLayout", {Padding = UDim.new(0, 0), SortOrder = Enum.SortOrder.LayoutOrder}, holder)
             local head = make("TextButton", {Text = "", AutoButtonColor = false, BorderSizePixel = 0, BackgroundColor3 = Theme.Surface, Size = UDim2.new(1, 0, 0, 38), LayoutOrder = 1}, holder)
             round(head, 12)
             outline(head, Theme.Stroke, 0, 1)
@@ -3609,43 +3603,37 @@ function Library:CreateWindow(options)
             local mark = textLabel(head, "", 16, Theme.SubText, Fonts.Heading, Enum.TextXAlignment.Center)
             mark.Position = UDim2.new(1, -32, 0, 0)
             mark.Size = UDim2.fromOffset(24, 38)
-            local body = make("Frame", {Name = "Body", BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, LayoutOrder = 2, Visible = open}, holder)
-            make("UIListLayout", {Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder}, body)
-            make("UIPadding", {PaddingLeft = UDim.new(0, 10)}, body)
-            local layout = body:FindFirstChildOfClass("UIListLayout")
-            local running = 0
+            local clip = make("Frame", {Name = "Clip", BackgroundTransparency = 1, ClipsDescendants = true, Size = UDim2.new(1, 0, 0, 0), LayoutOrder = 2}, holder)
+            local body = make("Frame", {Name = "Body", BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y}, clip)
+            local layout = make("UIListLayout", {Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder}, body)
+            make("UIPadding", {PaddingLeft = UDim.new(0, 10), PaddingTop = UDim.new(0, 6)}, body)
+            local settling, token = false, 0
+            local function targetHeight()
+                return open and (layout.AbsoluteContentSize.Y + 6) or 0
+            end
             local function refresh(animate)
                 mark.Text = open and "-" or "+"
                 tween(head, {BackgroundColor3 = open and Theme.ElementHover or Theme.Surface}, 0.2)
-                running += 1
-                local token = running
-                if not animate then
-                    body.Visible = open
-                    return
-                end
-                body.ClipsDescendants = true
-                if open then
-                    body.AutomaticSize = Enum.AutomaticSize.None
-                    body.Size = UDim2.new(1, 0, 0, 0)
-                    body.Visible = true
-                    tween(body, {Size = UDim2.new(1, 0, 0, layout.AbsoluteContentSize.Y)}, 0.3, Style.Quint)
-                    task.delay(0.32, function()
-                        if token == running then
-                            body.AutomaticSize = Enum.AutomaticSize.Y
-                            body.ClipsDescendants = false
+                token += 1
+                local mine = token
+                if animate then
+                    settling = true
+                    tween(clip, {Size = UDim2.new(1, 0, 0, targetHeight())}, 0.28, Style.Quint)
+                    task.delay(0.3, function()
+                        if mine == token then
+                            settling = false
+                            clip.Size = UDim2.new(1, 0, 0, targetHeight())
                         end
                     end)
                 else
-                    body.AutomaticSize = Enum.AutomaticSize.None
-                    body.Size = UDim2.new(1, 0, 0, body.AbsoluteSize.Y)
-                    tween(body, {Size = UDim2.new(1, 0, 0, 0)}, 0.25, Style.Quint)
-                    task.delay(0.27, function()
-                        if token == running then
-                            body.Visible = false
-                        end
-                    end)
+                    clip.Size = UDim2.new(1, 0, 0, targetHeight())
                 end
             end
+            layout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+                if not settling then
+                    clip.Size = UDim2.new(1, 0, 0, targetHeight())
+                end
+            end)
             refresh(false)
             head.MouseButton1Click:Connect(function() open = not open refresh(true) end)
             local api = {}
@@ -5219,7 +5207,7 @@ function Library:CreateWindow(options)
         end
     end)
 
-    local tagX = 56 + math.ceil(measureWidth(options.Title or "Window", 14, Fonts.Heading)) + 12
+    local tagX = 58 + math.ceil(measureWidth(options.Title or "Window", 15, Fonts.Heading)) + 12
     function window:Tag(config)
         config = config or {}
         local color = config.Color or Theme.Accent
