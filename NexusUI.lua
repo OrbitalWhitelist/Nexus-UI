@@ -1692,7 +1692,7 @@ local function bubbleButton(parent, o, link)
                 sheen.Visible = false
             end
         end)
-        tween(scale, {Scale = 1.035}, 0.4, Style.Back)
+        tween(scale, {Scale = 1}, 0.4, Style.Quint)
         tween(rim, {Thickness = 2}, 0.25)
         tween(glow, {BackgroundTransparency = primary and 0.7 or 0.88}, 0.3)
         if chevron then
@@ -1710,7 +1710,7 @@ local function bubbleButton(parent, o, link)
     end)
     link(body.MouseButton1Up, function()
         if enabled then
-            tween(scale, {Scale = 1.035}, 0.4, Style.Back)
+            tween(scale, {Scale = 1}, 0.4, Style.Quint)
         end
     end)
     link(body.MouseButton1Click, function()
@@ -2400,7 +2400,7 @@ function Library:CreateWindow(options)
             end)
         end
         if pop then
-            tween(pop, {Scale = 1.03}, 0.2, Style.Back)
+            tween(pop, {Scale = 1.02}, 0.2, Style.Quint)
             task.delay(0.35, function()
                 if pop.Parent then
                     tween(pop, {Scale = 1}, 0.4, Style.Quint)
@@ -3517,7 +3517,7 @@ function Library:CreateWindow(options)
                     pop.Scale = 0.97
                     task.delay(0.035 * position, function()
                         if pop.Parent then
-                            tween(pop, {Scale = 1}, 0.5, Style.Back)
+                            tween(pop, {Scale = 1}, 0.5, Style.Quint)
                         end
                     end)
                 end
@@ -3639,6 +3639,7 @@ function Library:CreateWindow(options)
                 end
                 running = true
                 clip.ClipsDescendants = true
+                body.Visible = true
                 local connection
                 connection = RunService.RenderStepped:Connect(function(dt)
                     dt = math.min(dt, 1 / 30)
@@ -3657,6 +3658,7 @@ function Library:CreateWindow(options)
                         velocity = 0
                         setHeight(target)
                         clip.ClipsDescendants = false
+                        body.Visible = true
                         return
                     end
                     if math.abs(target - position) < 0.4 and math.abs(velocity) < 2 then
@@ -3665,6 +3667,7 @@ function Library:CreateWindow(options)
                         velocity = 0
                         setHeight(target)
                         clip.ClipsDescendants = not open
+                        body.Visible = open
                     end
                 end)
             end
@@ -3676,6 +3679,7 @@ function Library:CreateWindow(options)
                 else
                     setHeight(targetHeight())
                     clip.ClipsDescendants = not open
+                    body.Visible = open
                 end
             end
             layout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
@@ -3828,14 +3832,16 @@ function Library:CreateWindow(options)
                 }, frame)
                 make("UIListLayout", {Padding = UDim.new(0, 3), VerticalAlignment = Enum.VerticalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder}, textHolder)
             else
-                imageObject = imageView(frame, opts.Image, {
+                local canvas = make("CanvasGroup", {Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, BorderSizePixel = 0}, frame)
+                round(canvas, 12)
+                imageObject = imageView(canvas, opts.Image, {
                     Radius = 12,
                     AnchorPoint = Vector2.new(0.5, 0.5),
                     Position = UDim2.fromScale(0.5, 0.5),
                     Size = UDim2.fromScale(1, 1),
                 })
                 zoom = make("UIScale", {Scale = 1}, imageObject.View)
-                local shade = make("Frame", {Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0), BorderSizePixel = 0}, frame)
+                local shade = make("Frame", {Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0), BorderSizePixel = 0}, canvas)
                 round(shade, 12)
                 make("UIGradient", {Transparency = NumberSequence.new({kp(0, 0.82), kp(0.45, 0.55), kp(1, 0.06)}), Rotation = 90}, shade)
                 textHolder = make("Frame", {
@@ -3900,7 +3906,7 @@ function Library:CreateWindow(options)
                 tween(pop, {Scale = 0.98}, 0.08)
             end)
             link(frame.MouseButton1Up, function()
-                tween(pop, {Scale = 1.015}, 0.4, Style.Back)
+                tween(pop, {Scale = 1.01}, 0.4, Style.Quint)
             end)
             link(frame.MouseButton1Click, function()
                 fire(opts.Callback)
@@ -4055,7 +4061,7 @@ function Library:CreateWindow(options)
                 tween(pop, {Scale = 0.965}, 0.08)
             end)
             link(frame.MouseButton1Up, function()
-                tween(pop, {Scale = 1.015}, 0.4, Style.Back)
+                tween(pop, {Scale = 1.01}, 0.4, Style.Quint)
             end)
             link(frame.MouseButton1Click, function()
                 fire(opts.Callback)
