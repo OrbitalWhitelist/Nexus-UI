@@ -44,13 +44,13 @@ local Theme = {
 }
 Library.Theme = Theme
 
-local Fonts = {Body = Enum.Font.Gotham, Heading = Enum.Font.GothamMedium}
+local Fonts = {Body = Enum.Font.BuilderSans, Heading = Enum.Font.BuilderSansMedium}
 Library.Fonts = Fonts
 
 local WHITE = Color3.new(1, 1, 1)
-local PILL = UDim.new(0.5, 0)
-local HOLO = ColorSequence.new(rgb(139, 92, 246))
-local HOLO_SOFT = ColorSequence.new(rgb(139, 92, 246))
+local PILL = UDim.new(0, 8)
+local HOLO = ColorSequence.new(rgb(109, 40, 217), rgb(167, 139, 250))
+local HOLO_SOFT = ColorSequence.new(rgb(109, 40, 217), rgb(167, 139, 250))
 local CHROME = ColorSequence.new(rgb(237, 235, 245))
 local TITLE_GRAD = ColorSequence.new(rgb(237, 235, 245))
 
@@ -1441,7 +1441,7 @@ local function bubble(parent, o)
             Rotation = 90,
         }, rim)
     end
-    if o.Gloss ~= false then
+    if o.Gloss == true then
         local gloss = make("Frame", {
             Name = "Gloss",
             Position = UDim2.new(0, 7, 0, 2),
@@ -3562,12 +3562,11 @@ function Library:CreateWindow(options)
                 Class = class,
                 Name = "Element",
                 Size = UDim2.new(1, 0, 0, elementHeight),
-                Radius = UDim.new(0, math.min(math.floor(elementHeight / 2), 24)),
+                Radius = UDim.new(0, 8),
                 Tint = Theme.Element,
                 Gradient = elementGradient,
-                RimGlow = true,
-                Alpha = 0.08,
-                RimTransparency = 0.78,
+                Alpha = 0,
+                RimTransparency = 0.5,
                 LayoutOrder = nextOrder(),
                 Clip = true,
                 GlossHeight = 0.4,
@@ -3620,6 +3619,47 @@ function Library:CreateWindow(options)
             return holder
         end
 
+        function tab:Collapsible(opts)
+            opts = type(opts) == "table" and opts or {Name = tostring(opts)}
+            local open = opts.Open == true
+            local holder = make("Frame", {Name = "Collapsible", BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, LayoutOrder = nextOrder()}, page)
+            make("UIListLayout", {Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder}, holder)
+            local head = make("TextButton", {Text = "", AutoButtonColor = false, BorderSizePixel = 0, BackgroundColor3 = Theme.Surface, Size = UDim2.new(1, 0, 0, 38), LayoutOrder = 1}, holder)
+            round(head, 8)
+            outline(head, Theme.Stroke, 0, 1)
+            local label = textLabel(head, opts.Name or "Section", 14, Theme.Text, Fonts.Heading)
+            label.Position = UDim2.fromOffset(12, 0)
+            label.Size = UDim2.new(1, -44, 1, 0)
+            local mark = textLabel(head, "", 16, Theme.SubText, Fonts.Heading, Enum.TextXAlignment.Center)
+            mark.Position = UDim2.new(1, -32, 0, 0)
+            mark.Size = UDim2.fromOffset(24, 38)
+            local body = make("Frame", {Name = "Body", BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, LayoutOrder = 2, Visible = open}, holder)
+            make("UIListLayout", {Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder}, body)
+            make("UIPadding", {PaddingLeft = UDim.new(0, 10)}, body)
+            local function refresh()
+                body.Visible = open
+                mark.Text = open and "-" or "+"
+                head.BackgroundColor3 = open and Theme.ElementHover or Theme.Surface
+            end
+            refresh()
+            head.MouseButton1Click:Connect(function() open = not open refresh() end)
+            local api = {}
+            function api:Flip() open = not open refresh() end
+            function api:SetOpen(state) open = state == true refresh() end
+            return setmetatable(api, {__index = function(_, key)
+                local method = tab[key]
+                if type(method) ~= "function" then return nil end
+                return function(_, ...)
+                    local previous = page
+                    page = body
+                    local result = table.pack(pcall(method, tab, ...))
+                    page = previous
+                    assert(result[1], result[2])
+                    return table.unpack(result, 2, result.n)
+                end
+            end})
+        end
+
         function tab:Bento(cards)
             local holder = make("Frame", {Name = "Bento", BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, LayoutOrder = nextOrder()}, page)
             make("UIListLayout", {Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder}, holder)
@@ -3632,13 +3672,13 @@ function Library:CreateWindow(options)
                     used = 0
                 end
                 used += span
-                local box = make("TextButton", {Text = "", AutoButtonColor = false, BorderSizePixel = 0, BackgroundColor3 = Theme.Surface, Size = span == 2 and UDim2.fromScale(1, 1) or UDim2.new(0.5, -4, 1, 0), LayoutOrder = index}, row)
+                local box = make("TextButton", {Text = "", AutoButtonColor = false, BorderSizePixel = 0, BackgroundColor3 = Theme.Surface, ClipsDescendants = true, Size = span == 2 and UDim2.fromScale(1, 1) or UDim2.new(0.5, -4, 1, 0), LayoutOrder = index}, row)
                 round(box, 10)
                 outline(box, Theme.Stroke, 0, 1)
                 padding(box, 12, 10)
                 local title = textLabel(box, card.Title or "", 12, Theme.SubText)
                 title.Size = UDim2.new(1, 0, 0, 14)
-                local value = textLabel(box, card.Value or "", card.Wide and 22 or 18, Theme.Text, "bold")
+                local value = textLabel(box, card.Value or "", card.Wide and 22 or 18, Theme.Text, Fonts.Heading)
                 value.Position = UDim2.fromOffset(0, 20)
                 value.Size = UDim2.new(1, 0, 0, 26)
                 if card.Description then
@@ -5173,6 +5213,35 @@ function Library:CreateWindow(options)
             window:OpenSearch()
         end
     end)
+
+    local tagX = 56 + math.ceil(measureWidth(options.Title or "Window", 14, Fonts.Heading)) + 12
+    function window:Tag(config)
+        config = config or {}
+        local color = config.Color or Theme.Accent
+        local text = tostring(config.Title or "")
+        local hasIcon = config.Icon ~= nil
+        local width = math.ceil(measureWidth(text, 11, Fonts.Heading)) + 16 + (hasIcon and 16 or 0)
+        local chip = make("Frame", {Name = "Tag", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromOffset(tagX, TOP / 2), Size = UDim2.fromOffset(width, 22), BackgroundColor3 = color, BackgroundTransparency = 0.82, BorderSizePixel = 0}, topbar)
+        round(chip, UDim.new(0, math.clamp(config.Radius or 6, 0, 11)))
+        outline(chip, color, 0.55, 1)
+        local x = 8
+        if hasIcon then
+            pcall(function()
+                local icon = drawIcon(chip, config.Icon, 12, color)
+                icon.Holder.Position = UDim2.fromOffset(8 + 6, 11)
+                x = 24
+            end)
+        end
+        local label = textLabel(chip, text, 11, color, Fonts.Heading)
+        label.Position = UDim2.fromOffset(x, 0)
+        label.Size = UDim2.new(1, -x - 8, 1, 0)
+        tagX = tagX + width + 6
+        local tag = {}
+        function tag:SetTitle(value) label.Text = tostring(value) end
+        function tag:SetColor(value) chip.BackgroundColor3 = value label.TextColor3 = value end
+        function tag:Destroy() chip:Destroy() end
+        return tag
+    end
 
     return window
 end
