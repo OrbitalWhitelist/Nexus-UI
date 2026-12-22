@@ -3806,7 +3806,11 @@ function Library:CreateWindow(options)
                 heading.Visible = tostring(value) ~= ""
             end
             function object:SetContent(value)
-                bodyText.Text = tostring(value)
+                local text = tostring(value)
+                bodyText.Text = text
+                local newHeight = math.ceil(measureHeight(text, 13, Fonts.Body, textWidth))
+                bodyText.Size = UDim2.new(1, -40, 0, newHeight)
+                resize(frame, 16 + titleHeight + newHeight + 16)
             end
             local info = setmetatable({Name = opts.Title, Description = opts.Content}, {__index = opts})
             return register(tab, info, object, frame, UDim2.new(1, -26, 0, 23))
