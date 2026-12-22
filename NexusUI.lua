@@ -2279,7 +2279,7 @@ function Library:CreateWindow(options)
                 tween(stroke, {Color = Theme.AccentLight, Transparency = 0.45}, 0.25)
             end
             if pop then
-                tween(pop, {Scale = 1.015}, 0.4, Style.Back)
+                tween(pop, {Scale = 1}, 0.3, Style.Quint)
             end
             if onEnter then
                 onEnter()
@@ -3183,7 +3183,7 @@ function Library:CreateWindow(options)
             tween(pop, {Scale = 0.975}, 0.08)
             task.delay(0.08, function()
                 if pop.Parent then
-                    tween(pop, {Scale = 1}, 0.5, Style.Back)
+                    tween(pop, {Scale = 1}, 0.45, Style.Quint)
                 end
             end)
         end
@@ -3514,7 +3514,7 @@ function Library:CreateWindow(options)
             tween(page, {Position = UDim2.fromOffset(0, 0)}, 0.45, Style.Quint)
             for position, pop in ipairs(tab.Entries) do
                 if pop.Parent and position <= 8 then
-                    pop.Scale = 0.94
+                    pop.Scale = 0.97
                     task.delay(0.035 * position, function()
                         if pop.Parent then
                             tween(pop, {Scale = 1}, 0.5, Style.Back)
@@ -3680,9 +3680,13 @@ function Library:CreateWindow(options)
                 if type(method) ~= "function" then return nil end
                 return function(_, ...)
                     local previous = page
+                    local entryCount = #tab.Entries
                     page = body
                     local result = table.pack(pcall(method, tab, ...))
                     page = previous
+                    for index = #tab.Entries, entryCount + 1, -1 do
+                        table.remove(tab.Entries, index)
+                    end
                     assert(result[1], result[2])
                     return table.unpack(result, 2, result.n)
                 end
