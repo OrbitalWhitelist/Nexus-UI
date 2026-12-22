@@ -2880,7 +2880,7 @@ function Library:CreateWindow(options)
         local handleObject = {}
         local actions = type(opts.Actions) == "table" and opts.Actions or {}
         local hasActions = #actions > 0
-        local toastHeight = hasActions and 96 or 58
+        local toastHeight = hasActions and 94 or 56
         toastOrder += 1
         local wrapper = make("Frame", {Size = UDim2.new(1, 0, 0, toastHeight + 6), BackgroundTransparency = 1, LayoutOrder = toastOrder}, toastHolder)
         local toast, toastRim = bubble(wrapper, {
@@ -2889,26 +2889,26 @@ function Library:CreateWindow(options)
             Position = UDim2.new(1.3, 0, 0, 0),
             Size = UDim2.new(1, 0, 0, toastHeight),
             Radius = UDim.new(0, 10),
-            Tint = rgb(25, 25, 28),
-            Alpha = 0.02,
-            RimTransparency = 0.5,
+            Tint = Theme.Surface,
+            Alpha = 0,
+            RimTransparency = 0.45,
             RimThickness = 1,
         })
         toast.ClipsDescendants = true
         local dot = make("Frame", {
             Position = UDim2.fromOffset(12, 12),
             Size = UDim2.fromOffset(32, 32),
-            BackgroundColor3 = Theme.Accent,
-            BackgroundTransparency = 0.85,
+            BackgroundColor3 = rgb(40, 40, 45),
+            BackgroundTransparency = 0,
             BorderSizePixel = 0,
         }, toast)
         round(dot, 9)
         local heading = textLabel(toast, "", 13, Theme.Text, Fonts.Heading)
         heading.Position = UDim2.fromOffset(56, 11)
-        heading.Size = UDim2.new(1, -70, 0, 16)
+        heading.Size = UDim2.new(1, -100, 0, 16)
         local content = textLabel(toast, "", 12, Theme.SubText)
         content.Position = UDim2.fromOffset(56, 29)
-        content.Size = UDim2.new(1, -70, 0, 16)
+        content.Size = UDim2.new(1, -100, 0, 16)
         local headingShine = {Play = function() end}
         local bar = make("Frame", {
             AnchorPoint = Vector2.new(0, 1),
@@ -2916,18 +2916,33 @@ function Library:CreateWindow(options)
             Size = UDim2.new(1, 0, 0, 2),
             BackgroundColor3 = Theme.Accent,
             BorderSizePixel = 0,
-        }, toast)
+            Visible = false,
+        }, nil)
 
         local dotIcon, spin, imageObject, lastImage
         local closed = false
         local token = 0
         local dismiss
+        local closeButton = make("TextButton", {Text = "", AutoButtonColor = false, BackgroundTransparency = 1, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -10, 0, 10), Size = UDim2.fromOffset(26, 26)}, toast)
+        round(closeButton, 8)
+        local closeIcon = drawIcon(closeButton, "x", 14, Theme.SubText)
+        closeIcon.Holder.Position = UDim2.fromScale(0.5, 0.5)
+        closeButton.MouseEnter:Connect(function()
+            tween(closeButton, {BackgroundTransparency = 0.85, BackgroundColor3 = WHITE}, 0.15)
+            closeIcon:SetColor(WHITE)
+        end)
+        closeButton.MouseLeave:Connect(function()
+            tween(closeButton, {BackgroundTransparency = 1}, 0.2)
+            closeIcon:SetColor(Theme.SubText)
+        end)
+        closeButton.MouseButton1Click:Connect(function()
+            if dismiss then
+                dismiss()
+            end
+        end)
 
         local function paint()
             local accent, iconName = toastStyle(opts.Type)
-            tween(toastRim, {Color = accent}, 0.25)
-            tween(dot, {BackgroundColor3 = accent}, 0.25)
-            tween(bar, {BackgroundColor3 = accent}, 0.25)
             heading.Text = tostring(opts.Title or "Notice")
             content.Text = tostring(opts.Content or "")
             if spin then
@@ -3570,21 +3585,21 @@ function Library:CreateWindow(options)
         end
 
         function tab:Section(text)
-            local holder = make("Frame", {Name = "Section", Size = UDim2.new(1, 0, 0, 26), BackgroundTransparency = 1, LayoutOrder = nextOrder()}, page)
+            local holder = make("Frame", {Name = "Section", Size = UDim2.new(1, 0, 0, 28), BackgroundTransparency = 1, LayoutOrder = nextOrder()}, page)
+            make("UIListLayout", {FillDirection = Enum.FillDirection.Horizontal, VerticalAlignment = Enum.VerticalAlignment.Center, HorizontalAlignment = Enum.HorizontalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0, 12)}, holder)
             local labelText = string.upper(text)
-            local labelWidth = math.ceil(measureWidth(labelText, 10, Fonts.Heading))
-            local label = textLabel(holder, labelText, 10, Theme.SubText, Fonts.Heading)
+            local labelWidth = math.ceil(measureWidth(labelText, 11, Fonts.Heading))
+            local function line(order, fade)
+                local bar = make("Frame", {Size = UDim2.new(0, 0, 0, 1), BackgroundColor3 = Theme.SubText, BorderSizePixel = 0, LayoutOrder = order}, holder)
+                make("UIFlexItem", {FlexMode = Enum.UIFlexMode.Fill}, bar)
+                make("UIGradient", {Transparency = fade}, bar)
+            end
+            line(1, NumberSequence.new({kp(0, 1), kp(1, 0.7)}))
+            local label = textLabel(holder, labelText, 11, Theme.SubText, Fonts.Heading, Enum.TextXAlignment.Center)
             label.TextTruncate = Enum.TextTruncate.None
-            label.Position = UDim2.fromOffset(10, 0)
-            label.Size = UDim2.fromOffset(labelWidth + 4, 26)
-            local line = make("Frame", {
-                AnchorPoint = Vector2.new(0, 0.5),
-                Position = UDim2.new(0, 10 + labelWidth + 14, 0.5, 0),
-                Size = UDim2.new(1, -(10 + labelWidth + 22), 0, 1),
-                BackgroundColor3 = Theme.AccentLight,
-                BorderSizePixel = 0,
-            }, holder)
-            make("UIGradient", {Transparency = NumberSequence.new({kp(0, 0.82), kp(1, 1)})}, line)
+            label.Size = UDim2.fromOffset(labelWidth + 4, 28)
+            label.LayoutOrder = 2
+            line(3, NumberSequence.new({kp(0, 0.7), kp(1, 1)}))
             local section = {Label = holder, Shown = false}
             table.insert(tab.Sections, section)
             tab.CurrentSection = section
@@ -3609,34 +3624,50 @@ function Library:CreateWindow(options)
             local body = make("Frame", {Name = "Body", BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y}, clip)
             local layout = make("UIListLayout", {Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder}, body)
             make("UIPadding", {PaddingTop = UDim.new(0, 6)}, body)
-            local settling, token = false, 0
+            local position, velocity = 0, 0
+            local running = false
             local function targetHeight()
                 return open and (layout.AbsoluteContentSize.Y + 6) or 0
+            end
+            local function setHeight(value)
+                position = value
+                clip.Size = UDim2.new(1, 0, 0, math.max(0, math.floor(value + 0.5)))
+            end
+            local function drive()
+                if running then
+                    return
+                end
+                running = true
+                clip.ClipsDescendants = true
+                local connection
+                connection = RunService.RenderStepped:Connect(function(dt)
+                    dt = math.min(dt, 1 / 30)
+                    local target = targetHeight()
+                    local force = (target - position) * 240 - velocity * 26
+                    velocity += force * dt
+                    setHeight(position + velocity * dt)
+                    if math.abs(target - position) < 0.4 and math.abs(velocity) < 2 then
+                        connection:Disconnect()
+                        running = false
+                        velocity = 0
+                        setHeight(target)
+                        clip.ClipsDescendants = not open
+                    end
+                end)
             end
             local function refresh(animate)
                 mark.Text = open and "-" or "+"
                 tween(head, {BackgroundColor3 = open and Theme.ElementHover or Theme.Surface}, 0.2)
-                token += 1
-                local mine = token
-                clip.ClipsDescendants = true
                 if animate then
-                    settling = true
-                    tween(clip, {Size = UDim2.new(1, 0, 0, targetHeight())}, 0.28, Style.Quint)
-                    task.delay(0.3, function()
-                        if mine == token then
-                            settling = false
-                            clip.Size = UDim2.new(1, 0, 0, targetHeight())
-                            clip.ClipsDescendants = not open
-                        end
-                    end)
+                    drive()
                 else
-                    clip.Size = UDim2.new(1, 0, 0, targetHeight())
+                    setHeight(targetHeight())
                     clip.ClipsDescendants = not open
                 end
             end
             layout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
-                if not settling then
-                    clip.Size = UDim2.new(1, 0, 0, targetHeight())
+                if not running then
+                    setHeight(targetHeight())
                 end
             end)
             refresh(false)
