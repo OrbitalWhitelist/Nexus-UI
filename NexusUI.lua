@@ -2360,8 +2360,8 @@ function Library:CreateWindow(options)
 
         local function applyHidden(instant)
             if nameLabel then
-                nameLabel.Text = hidden and string.rep("•", math.clamp(#display, 5, 10)) or display
-                subLabel.Text = hidden and "••••••••" or handleName
+                nameLabel.Text = hidden and string.rep("â€¢", math.clamp(#display, 5, 10)) or display
+                subLabel.Text = hidden and "â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" or handleName
             end
             tween(frost, {BackgroundTransparency = hidden and 0.08 or 1}, instant and 0 or 0.35)
         end
@@ -2697,7 +2697,7 @@ function Library:CreateWindow(options)
                 rowName.Size = UDim2.new(1, -60, 0, 18)
                 local subtitle = entry.TabName
                 if entry.Description and entry.Description ~= "" then
-                    subtitle = subtitle .. "  ›  " .. entry.Description
+                    subtitle = subtitle .. "  â€º  " .. entry.Description
                 end
                 local rowSub = textLabel(row, subtitle, 11, Theme.SubText)
                 rowSub.Position = UDim2.fromOffset(48, 24)
@@ -3645,7 +3645,20 @@ function Library:CreateWindow(options)
                     local target = targetHeight()
                     local force = (target - position) * 240 - velocity * 26
                     velocity += force * dt
-                    setHeight(position + velocity * dt)
+                    local nextPos = position + velocity * dt
+                    if open and nextPos >= target then
+                        nextPos = target
+                        velocity = 0
+                    end
+                    setHeight(nextPos)
+                    if open and target - position < 0.5 then
+                        connection:Disconnect()
+                        running = false
+                        velocity = 0
+                        setHeight(target)
+                        clip.ClipsDescendants = false
+                        return
+                    end
                     if math.abs(target - position) < 0.4 and math.abs(velocity) < 2 then
                         connection:Disconnect()
                         running = false
