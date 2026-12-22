@@ -2697,7 +2697,7 @@ function Library:CreateWindow(options)
                 rowName.Size = UDim2.new(1, -60, 0, 18)
                 local subtitle = entry.TabName
                 if entry.Description and entry.Description ~= "" then
-                    subtitle = subtitle .. "  â€º  " .. entry.Description
+                    subtitle = subtitle .. "  ›  " .. entry.Description
                 end
                 local rowSub = textLabel(row, subtitle, 11, Theme.SubText)
                 rowSub.Position = UDim2.fromOffset(48, 24)
@@ -3623,11 +3623,11 @@ function Library:CreateWindow(options)
             local clip = make("Frame", {Name = "Clip", BackgroundTransparency = 1, ClipsDescendants = true, Size = UDim2.new(1, 0, 0, 0), LayoutOrder = 2}, holder)
             local body = make("Frame", {Name = "Body", BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y}, clip)
             local layout = make("UIListLayout", {Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder}, body)
-            make("UIPadding", {PaddingTop = UDim.new(0, 6)}, body)
+            make("UIPadding", {PaddingTop = UDim.new(0, 6), PaddingLeft = UDim.new(0, 2), PaddingRight = UDim.new(0, 2), PaddingBottom = UDim.new(0, 2)}, body)
             local position, velocity = 0, 0
             local running = false
             local function targetHeight()
-                return open and (layout.AbsoluteContentSize.Y + 6) or 0
+                return open and (layout.AbsoluteContentSize.Y + 8) or 0
             end
             local function setHeight(value)
                 position = value
