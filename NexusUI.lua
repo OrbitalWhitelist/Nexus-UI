@@ -48,7 +48,7 @@ local Fonts = {Body = Enum.Font.BuilderSans, Heading = Enum.Font.BuilderSansMedi
 Library.Fonts = Fonts
 
 local WHITE = Color3.new(1, 1, 1)
-local PILL = UDim.new(0, 8)
+local PILL = UDim.new(0.5, 0)
 local HOLO = ColorSequence.new(rgb(109, 40, 217), rgb(167, 139, 250))
 local HOLO_SOFT = ColorSequence.new(rgb(109, 40, 217), rgb(167, 139, 250))
 local CHROME = ColorSequence.new(rgb(237, 235, 245))
@@ -1428,10 +1428,10 @@ local function bubble(parent, o)
     round(body, o.Radius or PILL)
     local tint = o.Tint or Theme.Element
     make("UIGradient", {
-        Color = o.Gradient or ColorSequence.new(tint:Lerp(WHITE, 0.07), tint:Lerp(Color3.new(0, 0, 0), 0.2)),
+        Color = o.Gradient or ColorSequence.new(tint),
         Rotation = o.Rotation or 90,
     }, body)
-    local rim = outline(body, WHITE, o.RimTransparency or 0.86, o.RimThickness or 1.25)
+    local rim = outline(body, rgb(139, 92, 246), o.RimTransparency or 0.7, o.RimThickness or 1)
     if o.HoloRim then
         make("UIGradient", {Color = HOLO, Rotation = 25}, rim)
     elseif o.RimGlow then
@@ -1935,35 +1935,12 @@ function Library:CreateWindow(options)
         BorderSizePixel = 0,
         ClipsDescendants = true,
     }, gui)
-    round(main, 28)
+    round(main, 14)
     make("UIGradient", {
-        Color = ColorSequence.new(rgb(24, 22, 34)),
+        Color = ColorSequence.new(rgb(15, 14, 21)),
         Rotation = 125,
     }, main)
-    local mainStroke = outline(main, WHITE, 0, 1.25)
-    make("UIGradient", {
-        Color = ColorSequence.new(WHITE),
-        Transparency = NumberSequence.new({kp(0, 0.45), kp(0.5, 0.8), kp(1, 0.35)}),
-        Rotation = 90,
-    }, mainStroke)
-    TweenService:Create(mainStroke, TweenInfo.new(3.2, Style.Sine, Direction.InOut, -1, true), {Transparency = 0.5}):Play()
-    local ambientGlow = make("Frame", {
-        Name = "AmbientGlow",
-        AnchorPoint = Vector2.new(0.5, 1),
-        Position = UDim2.fromScale(0.5, 1),
-        Size = UDim2.fromScale(1, 0.6),
-        BackgroundColor3 = WHITE,
-        BackgroundTransparency = 0.25,
-        BorderSizePixel = 0,
-        ZIndex = 0,
-    }, main)
-    round(ambientGlow, 28)
-    make("UIGradient", {
-        Color = ColorSequence.new(Theme.Accent, Theme.Pink),
-        Transparency = NumberSequence.new({kp(0, 1), kp(0.6, 0.92), kp(1, 0.7)}),
-        Rotation = 90,
-    }, ambientGlow)
-    TweenService:Create(ambientGlow, TweenInfo.new(4.5, Style.Sine, Direction.InOut, -1, true), {BackgroundTransparency = 0.7}):Play()
+    local mainStroke = outline(main, rgb(139, 92, 246), 0.55, 1)
 
     local rootScale = make("UIScale", {Scale = 0.88}, main)
     window.Main = main
@@ -1989,7 +1966,7 @@ function Library:CreateWindow(options)
         background = imageView(main, source, {Transparency = transparency or 0.55, ZIndex = 0, Radius = 28})
         background.View.Name = "Background"
         local shade = make("Frame", {Name = "Shade", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0), BorderSizePixel = 0, ZIndex = 0}, main)
-        round(shade, 28)
+        round(shade, 14)
         make("UIGradient", {Transparency = NumberSequence.new({kp(0, 0.55), kp(1, 0.25)}), Rotation = 90}, shade)
     end
     if options.Background then
@@ -2069,7 +2046,7 @@ function Library:CreateWindow(options)
         if dragging and isPress(input) then
             dragging = false
             tween(rootScale, {Scale = 1}, 0.4, Style.Quint)
-            tween(mainStroke, {Thickness = 1.25}, 0.3)
+            tween(mainStroke, {Thickness = 1}, 0.3)
         end
     end)
 
@@ -2081,7 +2058,7 @@ function Library:CreateWindow(options)
             AnchorPoint = Vector2.new(1, 0.5),
             Position = UDim2.new(1, offsetX, 0.5, 0),
             Size = UDim2.fromOffset(34, 34),
-            Radius = PILL,
+            Radius = UDim.new(0, 10),
             Tint = Theme.Element,
             Alpha = 0.2,
             RimTransparency = 0.65,
@@ -2152,7 +2129,7 @@ function Library:CreateWindow(options)
         Name = "Sidebar",
         Position = UDim2.fromOffset(12, 8),
         Size = UDim2.new(0, sideWidth, 1, -20),
-        Radius = UDim.new(0, 24),
+        Radius = UDim.new(0, 14),
         Tint = Theme.Surface,
         Alpha = 0.08,
         RimTransparency = 0.78,
@@ -2181,9 +2158,8 @@ function Library:CreateWindow(options)
         BorderSizePixel = 0,
         ZIndex = 0,
     }, tabScroll)
-    round(pill, 21)
-    make("UIGradient", {Color = HOLO, Transparency = NumberSequence.new({kp(0, 0.2), kp(1, 0.5)}), Rotation = 0}, pill)
-    outline(pill, WHITE, 0.7, 1)
+    round(pill, 12)
+    make("UIGradient", {Color = HOLO, Transparency = NumberSequence.new({kp(0, 0), kp(1, 0.08)}), Rotation = 0}, pill)
 
     local pages = make("Frame", {
         Name = "Pages",
@@ -2333,7 +2309,7 @@ function Library:CreateWindow(options)
             AnchorPoint = Vector2.new(0.5, 1),
             Position = UDim2.new(0.5, 0, 1, -8),
             Size = UDim2.new(1, -16, 0, userHeight),
-            Radius = UDim.new(0, userHeight / 2),
+            Radius = UDim.new(0, 12),
             Tint = rgb(24, 22, 34),
             Alpha = 0.06,
             RimTransparency = 0.84,
@@ -2468,7 +2444,7 @@ function Library:CreateWindow(options)
             AnchorPoint = Vector2.new(0.5, 0.5),
             Position = UDim2.fromScale(0.5, 0.5),
             Size = UDim2.fromOffset(math.min(310, screen().X - 40), 184),
-            Radius = UDim.new(0, 30),
+            Radius = UDim.new(0, 14),
             Tint = rgb(24, 22, 34),
             Alpha = 0.02,
             RimTransparency = 0.45,
@@ -2582,7 +2558,7 @@ function Library:CreateWindow(options)
             AnchorPoint = Vector2.new(0.5, 0),
             Position = UDim2.new(0.5, 0, 0, math.max(20, viewport.Y * 0.1)),
             Size = UDim2.fromOffset(cardWidth, 60),
-            Radius = UDim.new(0, 28),
+            Radius = UDim.new(0, 14),
             Tint = rgb(24, 22, 34),
             Alpha = 0.02,
             RimTransparency = 0.5,
@@ -2717,7 +2693,7 @@ function Library:CreateWindow(options)
                     BorderSizePixel = 0,
                     LayoutOrder = index,
                 }, results)
-                round(row, 23)
+                round(row, 12)
                 local rowIcon = drawIcon(row, entry.Tab.IconName or "house", 16, Theme.SubText)
                 rowIcon.Holder.Position = UDim2.fromOffset(26, 23)
                 local rowName = textLabel(row, entry.Name, 13, Theme.Text)
@@ -3441,7 +3417,7 @@ function Library:CreateWindow(options)
             BackgroundTransparency = 1,
             BorderSizePixel = 0,
         }, tabScroll)
-        round(button, 21)
+        round(button, 12)
         tabScroll.CanvasSize = UDim2.fromOffset(0, index * (tabHeight + tabGap))
 
         local icon = drawIcon(button, tab.IconName, 18, Theme.SubText)
@@ -3562,11 +3538,11 @@ function Library:CreateWindow(options)
                 Class = class,
                 Name = "Element",
                 Size = UDim2.new(1, 0, 0, elementHeight),
-                Radius = UDim.new(0, 8),
+                Radius = UDim.new(0, 12),
                 Tint = Theme.Element,
                 Gradient = elementGradient,
                 Alpha = 0,
-                RimTransparency = 0.5,
+                RimTransparency = 0.62,
                 LayoutOrder = nextOrder(),
                 Clip = true,
                 GlossHeight = 0.4,
@@ -3625,7 +3601,7 @@ function Library:CreateWindow(options)
             local holder = make("Frame", {Name = "Collapsible", BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, LayoutOrder = nextOrder()}, page)
             make("UIListLayout", {Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder}, holder)
             local head = make("TextButton", {Text = "", AutoButtonColor = false, BorderSizePixel = 0, BackgroundColor3 = Theme.Surface, Size = UDim2.new(1, 0, 0, 38), LayoutOrder = 1}, holder)
-            round(head, 8)
+            round(head, 12)
             outline(head, Theme.Stroke, 0, 1)
             local label = textLabel(head, opts.Name or "Section", 14, Theme.Text, Fonts.Heading)
             label.Position = UDim2.fromOffset(12, 0)
@@ -3636,16 +3612,45 @@ function Library:CreateWindow(options)
             local body = make("Frame", {Name = "Body", BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, LayoutOrder = 2, Visible = open}, holder)
             make("UIListLayout", {Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder}, body)
             make("UIPadding", {PaddingLeft = UDim.new(0, 10)}, body)
-            local function refresh()
-                body.Visible = open
+            local layout = body:FindFirstChildOfClass("UIListLayout")
+            local running = 0
+            local function refresh(animate)
                 mark.Text = open and "-" or "+"
-                head.BackgroundColor3 = open and Theme.ElementHover or Theme.Surface
+                tween(head, {BackgroundColor3 = open and Theme.ElementHover or Theme.Surface}, 0.2)
+                running += 1
+                local token = running
+                if not animate then
+                    body.Visible = open
+                    return
+                end
+                body.ClipsDescendants = true
+                if open then
+                    body.AutomaticSize = Enum.AutomaticSize.None
+                    body.Size = UDim2.new(1, 0, 0, 0)
+                    body.Visible = true
+                    tween(body, {Size = UDim2.new(1, 0, 0, layout.AbsoluteContentSize.Y)}, 0.3, Style.Quint)
+                    task.delay(0.32, function()
+                        if token == running then
+                            body.AutomaticSize = Enum.AutomaticSize.Y
+                            body.ClipsDescendants = false
+                        end
+                    end)
+                else
+                    body.AutomaticSize = Enum.AutomaticSize.None
+                    body.Size = UDim2.new(1, 0, 0, body.AbsoluteSize.Y)
+                    tween(body, {Size = UDim2.new(1, 0, 0, 0)}, 0.25, Style.Quint)
+                    task.delay(0.27, function()
+                        if token == running then
+                            body.Visible = false
+                        end
+                    end)
+                end
             end
-            refresh()
-            head.MouseButton1Click:Connect(function() open = not open refresh() end)
+            refresh(false)
+            head.MouseButton1Click:Connect(function() open = not open refresh(true) end)
             local api = {}
-            function api:Flip() open = not open refresh() end
-            function api:SetOpen(state) open = state == true refresh() end
+            function api:Flip() open = not open refresh(true) end
+            function api:SetOpen(state) open = state == true refresh(true) end
             return setmetatable(api, {__index = function(_, key)
                 local method = tab[key]
                 if type(method) ~= "function" then return nil end
@@ -3673,7 +3678,7 @@ function Library:CreateWindow(options)
                 end
                 used += span
                 local box = make("TextButton", {Text = "", AutoButtonColor = false, BorderSizePixel = 0, BackgroundColor3 = Theme.Surface, ClipsDescendants = true, Size = span == 2 and UDim2.fromScale(1, 1) or UDim2.new(0.5, -4, 1, 0), LayoutOrder = index}, row)
-                round(box, 10)
+                round(box, 12)
                 outline(box, Theme.Stroke, 0, 1)
                 padding(box, 12, 10)
                 local title = textLabel(box, card.Title or "", 12, Theme.SubText)
@@ -3771,7 +3776,7 @@ function Library:CreateWindow(options)
             if side then
                 local pad = 8
                 imageObject = imageView(frame, opts.Image, {
-                    Radius = 18,
+                    Radius = 10,
                     Size = UDim2.fromOffset(bannerHeight - pad * 2, bannerHeight - pad * 2),
                     Position = UDim2.fromOffset(pad, pad),
                 })
@@ -3783,14 +3788,14 @@ function Library:CreateWindow(options)
                 make("UIListLayout", {Padding = UDim.new(0, 3), VerticalAlignment = Enum.VerticalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder}, textHolder)
             else
                 imageObject = imageView(frame, opts.Image, {
-                    Radius = 24,
+                    Radius = 12,
                     AnchorPoint = Vector2.new(0.5, 0.5),
                     Position = UDim2.fromScale(0.5, 0.5),
                     Size = UDim2.fromScale(1, 1),
                 })
                 zoom = make("UIScale", {Scale = 1}, imageObject.View)
                 local shade = make("Frame", {Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0), BorderSizePixel = 0}, frame)
-                round(shade, 24)
+                round(shade, 12)
                 make("UIGradient", {Transparency = NumberSequence.new({kp(0, 0.82), kp(0.45, 0.55), kp(1, 0.06)}), Rotation = 90}, shade)
                 textHolder = make("Frame", {
                     BackgroundTransparency = 1,
@@ -3878,7 +3883,7 @@ function Library:CreateWindow(options)
             opts = opts or {}
             local frame = element(math.clamp(opts.Height or 160, 60, 420))
             local imageObject = imageView(frame, opts.Image, {
-                Radius = 24,
+                Radius = 12,
                 ScaleType = opts.ScaleType or Enum.ScaleType.Crop,
             })
             local object = {}
@@ -4620,7 +4625,7 @@ function Library:CreateWindow(options)
                         BorderSizePixel = 0,
                         LayoutOrder = position,
                     }, list)
-                    round(itemButton, 18)
+                    round(itemButton, 10)
                     local itemLabel = textLabel(itemButton, option, 13, Theme.SubText)
                     itemLabel.Position = UDim2.fromOffset(16, 0)
                     itemLabel.Size = UDim2.new(1, -50, 1, 0)
@@ -5191,7 +5196,7 @@ function Library:CreateWindow(options)
         local center = main.AbsolutePosition + main.AbsoluteSize / 2
         main.AnchorPoint = Vector2.new(0.5, 0.5)
         main.Position = UDim2.fromOffset(center.X, center.Y)
-        quickClose(main, rootScale, {Radius = 28, CoverColor = Theme.Background, Drop = 8}, finalize)
+        quickClose(main, rootScale, {Radius = 14, CoverColor = Theme.Background, Drop = 8}, finalize)
     end
 
     local keybind = options.Keybind or Enum.KeyCode.RightShift
