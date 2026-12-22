@@ -2360,8 +2360,8 @@ function Library:CreateWindow(options)
 
         local function applyHidden(instant)
             if nameLabel then
-                nameLabel.Text = hidden and string.rep("â€¢", math.clamp(#display, 5, 10)) or display
-                subLabel.Text = hidden and "â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" or handleName
+                nameLabel.Text = hidden and string.rep(".", math.clamp(#display, 5, 10)) or display
+                subLabel.Text = hidden and "........" or handleName
             end
             tween(frost, {BackgroundTransparency = hidden and 0.08 or 1}, instant and 0 or 0.35)
         end
