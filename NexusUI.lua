@@ -22,37 +22,37 @@ local function rgb(r, g, b)
 end
 
 local Theme = {
-    Background = rgb(15, 14, 21),
-    Surface = rgb(24, 22, 34),
-    Element = rgb(24, 22, 34),
-    ElementHover = rgb(34, 31, 48),
-    Accent = rgb(139, 92, 246),
-    AccentLight = rgb(139, 92, 246),
-    AccentDark = rgb(46, 42, 64),
-    AccentDeep = rgb(139, 92, 246),
-    Blue = rgb(139, 92, 246),
-    Cyan = rgb(139, 92, 246),
-    Pink = rgb(139, 92, 246),
+    Background = rgb(13, 13, 14),
+    Surface = rgb(21, 21, 23),
+    Element = rgb(25, 25, 28),
+    ElementHover = rgb(35, 35, 39),
+    Accent = rgb(226, 226, 231),
+    AccentLight = rgb(238, 238, 242),
+    AccentDark = rgb(52, 52, 58),
+    AccentDeep = rgb(190, 190, 197),
+    Blue = rgb(190, 190, 197),
+    Cyan = rgb(190, 190, 197),
+    Pink = rgb(190, 190, 197),
     White = rgb(255, 255, 255),
-    Text = rgb(237, 235, 245),
-    SubText = rgb(156, 151, 176),
-    Stroke = rgb(46, 42, 64),
-    Success = rgb(104, 224, 164),
-    Warning = rgb(255, 204, 112),
-    Danger = rgb(255, 122, 142),
-    Info = rgb(139, 92, 246),
+    Text = rgb(242, 242, 244),
+    SubText = rgb(150, 150, 158),
+    Stroke = rgb(48, 48, 54),
+    Success = rgb(140, 214, 172),
+    Warning = rgb(230, 192, 112),
+    Danger = rgb(226, 110, 122),
+    Info = rgb(190, 190, 197),
 }
 Library.Theme = Theme
 
-local Fonts = {Body = Enum.Font.BuilderSans, Heading = Enum.Font.BuilderSansMedium}
+local Fonts = {Body = Enum.Font.BuilderSansMedium, Heading = Enum.Font.BuilderSansBold}
 Library.Fonts = Fonts
 
 local WHITE = Color3.new(1, 1, 1)
 local PILL = UDim.new(0.5, 0)
-local HOLO = ColorSequence.new(rgb(109, 40, 217), rgb(167, 139, 250))
-local HOLO_SOFT = ColorSequence.new(rgb(109, 40, 217), rgb(167, 139, 250))
-local CHROME = ColorSequence.new(rgb(237, 235, 245))
-local TITLE_GRAD = ColorSequence.new(rgb(237, 235, 245))
+local HOLO = ColorSequence.new(rgb(92, 92, 100), rgb(172, 172, 180))
+local HOLO_SOFT = ColorSequence.new(rgb(52, 52, 58), rgb(84, 84, 92))
+local CHROME = ColorSequence.new(rgb(242, 242, 244))
+local TITLE_GRAD = ColorSequence.new(rgb(242, 242, 244))
 
 local Style = Enum.EasingStyle
 local Direction = Enum.EasingDirection
@@ -86,11 +86,11 @@ end
 
 local FACES = {}
 local FONT_ENUM = {
-    title = Enum.Font.GothamBold,
-    sub = Enum.Font.Gotham,
-    body = Enum.Font.Gotham,
-    bold = Enum.Font.GothamMedium,
-    heading = Enum.Font.GothamMedium,
+    title = Enum.Font.BuilderSansBold,
+    sub = Enum.Font.BuilderSansMedium,
+    body = Enum.Font.BuilderSansMedium,
+    bold = Enum.Font.BuilderSansBold,
+    heading = Enum.Font.BuilderSansBold,
 }
 
 local function applyFont(label, kind)
@@ -1431,7 +1431,7 @@ local function bubble(parent, o)
         Color = o.Gradient or ColorSequence.new(tint),
         Rotation = o.Rotation or 90,
     }, body)
-    local rim = outline(body, rgb(139, 92, 246), o.RimTransparency or 0.7, o.RimThickness or 1)
+    local rim = outline(body, rgb(120, 120, 128), o.RimTransparency or 0.7, o.RimThickness or 1)
     if o.HoloRim then
         make("UIGradient", {Color = HOLO, Rotation = 25}, rim)
     elseif o.RimGlow then
@@ -1557,8 +1557,8 @@ local function bubbleButton(parent, o, link)
         Name = "Body",
         Radius = UDim.new(0, 10),
         Tint = Theme.Element,
-        Gradient = primary and ColorSequence.new(rgb(139, 92, 246))
-            or ColorSequence.new(rgb(24, 22, 34)),
+        Gradient = primary and ColorSequence.new(rgb(236, 236, 240))
+            or ColorSequence.new(rgb(25, 25, 28)),
         Rotation = primary and 0 or 90,
         Alpha = primary and 0 or 0.04,
         RimTransparency = primary and 0.55 or 0.8,
@@ -1582,7 +1582,7 @@ local function bubbleButton(parent, o, link)
         local tile = sphere(body, {
             Position = UDim2.fromOffset(8, 8),
             Size = UDim2.fromOffset(tileSize, tileSize),
-            Gradient = primary and ColorSequence.new(rgb(139, 92, 246)) or ColorSequence.new(rgb(139, 92, 246)),
+            Gradient = primary and ColorSequence.new(rgb(236, 236, 240)) or ColorSequence.new(rgb(190, 190, 197)),
             ZIndex = 3,
         })
         local iconSize = math.floor(tileSize * 0.58)
@@ -1621,7 +1621,7 @@ local function bubbleButton(parent, o, link)
     end
 
     local chevronWidth = o.Chevron == false and 0 or 32
-    local label = textLabel(body, o.Text, o.TextSize or 16, WHITE, "bold", Enum.TextXAlignment.Center)
+    local label = textLabel(body, o.Text, o.TextSize or 15, primary and rgb(16, 16, 18) or WHITE, "bold", Enum.TextXAlignment.Center)
     label.Position = UDim2.fromOffset(leftPad, 0)
     label.Size = UDim2.new(1, -(leftPad + chevronWidth), 1, 0)
     label.ZIndex = 4
@@ -1928,10 +1928,10 @@ function Library:CreateWindow(options)
     }, gui)
     round(main, 14)
     make("UIGradient", {
-        Color = ColorSequence.new(rgb(15, 14, 21)),
+        Color = ColorSequence.new(rgb(28, 28, 31), rgb(11, 11, 12)),
         Rotation = 125,
     }, main)
-    local mainStroke = outline(main, rgb(139, 92, 246), 0.55, 1)
+    local mainStroke = outline(main, rgb(120, 120, 128), 0.6, 1)
 
     local rootScale = make("UIScale", {Scale = 0.88}, main)
     window.Main = main
@@ -2152,7 +2152,8 @@ function Library:CreateWindow(options)
         ZIndex = 0,
     }, tabScroll)
     round(pill, 12)
-    make("UIGradient", {Color = HOLO, Transparency = NumberSequence.new({kp(0, 0), kp(1, 0.08)}), Rotation = 0}, pill)
+    make("UIGradient", {Color = ColorSequence.new(rgb(50, 50, 56), rgb(36, 36, 41)), Rotation = 0}, pill)
+    outline(pill, rgb(150, 150, 158), 0.7, 1)
 
     local pages = make("Frame", {
         Name = "Pages",
@@ -2303,7 +2304,7 @@ function Library:CreateWindow(options)
             Position = UDim2.new(0.5, 0, 1, -8),
             Size = UDim2.new(1, -16, 0, userHeight),
             Radius = UDim.new(0, 12),
-            Tint = rgb(24, 22, 34),
+            Tint = rgb(25, 25, 28),
             Alpha = 0.06,
             RimTransparency = 0.84,
             GlossHeight = 0.42,
@@ -2438,7 +2439,7 @@ function Library:CreateWindow(options)
             Position = UDim2.fromScale(0.5, 0.5),
             Size = UDim2.fromOffset(math.min(330, screen().X - 40), 148),
             Radius = UDim.new(0, 14),
-            Tint = rgb(24, 22, 34),
+            Tint = rgb(25, 25, 28),
             Alpha = 0.02,
             RimTransparency = 0.45,
             RimThickness = 1.25,
@@ -2448,7 +2449,7 @@ function Library:CreateWindow(options)
         card.Active = true
         local cardScale = make("UIScale", {Scale = 0.86}, card)
 
-        local tone = opts.Danger and rgb(228, 84, 118) or rgb(139, 92, 246)
+        local tone = opts.Danger and rgb(226, 110, 122) or rgb(190, 190, 197)
         local badge = make("Frame", {
             Position = UDim2.fromOffset(16, 16),
             Size = UDim2.fromOffset(34, 34),
@@ -2554,7 +2555,7 @@ function Library:CreateWindow(options)
             Position = UDim2.new(0.5, 0, 0, math.max(20, viewport.Y * 0.1)),
             Size = UDim2.fromOffset(cardWidth, 60),
             Radius = UDim.new(0, 14),
-            Tint = rgb(24, 22, 34),
+            Tint = rgb(25, 25, 28),
             Alpha = 0.02,
             RimTransparency = 0.5,
             HoloRim = true,
@@ -2879,7 +2880,7 @@ function Library:CreateWindow(options)
         local handleObject = {}
         local actions = type(opts.Actions) == "table" and opts.Actions or {}
         local hasActions = #actions > 0
-        local toastHeight = hasActions and 80 or 44
+        local toastHeight = hasActions and 96 or 58
         toastOrder += 1
         local wrapper = make("Frame", {Size = UDim2.new(1, 0, 0, toastHeight + 6), BackgroundTransparency = 1, LayoutOrder = toastOrder}, toastHolder)
         local toast, toastRim = bubble(wrapper, {
@@ -2888,33 +2889,34 @@ function Library:CreateWindow(options)
             Position = UDim2.new(1.3, 0, 0, 0),
             Size = UDim2.new(1, 0, 0, toastHeight),
             Radius = UDim.new(0, 10),
-            Tint = rgb(24, 22, 34),
+            Tint = rgb(25, 25, 28),
             Alpha = 0.02,
             RimTransparency = 0.5,
             RimThickness = 1,
         })
+        toast.ClipsDescendants = true
         local dot = make("Frame", {
-            Position = UDim2.fromOffset(10, 10),
-            Size = UDim2.fromOffset(24, 24),
+            Position = UDim2.fromOffset(12, 12),
+            Size = UDim2.fromOffset(32, 32),
             BackgroundColor3 = Theme.Accent,
-            BackgroundTransparency = 0.75,
+            BackgroundTransparency = 0.85,
             BorderSizePixel = 0,
         }, toast)
-        round(dot, 8)
-        local heading = textLabel(toast, "", 11, Theme.Text, Fonts.Heading)
-        heading.Position = UDim2.fromOffset(44, 7)
-        heading.Size = UDim2.new(1, -58, 0, 15)
+        round(dot, 9)
+        local heading = textLabel(toast, "", 13, Theme.Text, Fonts.Heading)
+        heading.Position = UDim2.fromOffset(56, 11)
+        heading.Size = UDim2.new(1, -70, 0, 16)
         local content = textLabel(toast, "", 12, Theme.SubText)
-        content.Position = UDim2.fromOffset(44, 22)
-        content.Size = UDim2.new(1, -58, 0, 14)
+        content.Position = UDim2.fromOffset(56, 29)
+        content.Size = UDim2.new(1, -70, 0, 16)
         local headingShine = {Play = function() end}
         local bar = make("Frame", {
-            Position = UDim2.new(0, 44, 0, 38),
-            Size = UDim2.new(1, -66, 0, 2),
+            AnchorPoint = Vector2.new(0, 1),
+            Position = UDim2.new(0, 0, 1, 0),
+            Size = UDim2.new(1, 0, 0, 2),
             BackgroundColor3 = Theme.Accent,
             BorderSizePixel = 0,
         }, toast)
-        round(bar, PILL)
 
         local dotIcon, spin, imageObject, lastImage
         local closed = false
@@ -2965,7 +2967,7 @@ function Library:CreateWindow(options)
                 duration = opts.Type == "Loading" and 0 or 4
             end
             duration = duration > 0 and math.clamp(duration, 1, 120) or 0
-            tween(bar, {Size = UDim2.new(1, -66, 0, 2)}, 0)
+            tween(bar, {Size = UDim2.new(1, 0, 0, 2)}, 0)
             if duration > 0 then
                 bar.Visible = true
                 tween(bar, {Size = UDim2.new(0, 0, 0, 2)}, duration, Style.Linear)
@@ -3005,7 +3007,7 @@ function Library:CreateWindow(options)
             end)
         end
 
-        local cursor = 44
+        local cursor = 56
         for _, action in ipairs(actions) do
             local text = tostring(action.Text or "OK")
             local buttonWidth = measureWidth(text, 12, Fonts.Body) + 26
@@ -3018,11 +3020,11 @@ function Library:CreateWindow(options)
                 BackgroundColor3 = Theme.Element,
                 BackgroundTransparency = 0.2,
                 BorderSizePixel = 0,
-                Position = UDim2.fromOffset(cursor, 48),
-                Size = UDim2.fromOffset(buttonWidth, 26),
+                Position = UDim2.fromOffset(cursor, 56),
+                Size = UDim2.fromOffset(buttonWidth, 28),
             }, toast)
-            round(button, PILL)
-            outline(button, WHITE, 0.7, 1)
+            round(button, 8)
+            outline(button, WHITE, 0.8, 1)
             button.MouseEnter:Connect(function()
                 tween(button, {BackgroundTransparency = 0, TextColor3 = WHITE}, 0.15)
             end)
@@ -3199,7 +3201,7 @@ function Library:CreateWindow(options)
                 AnchorPoint = Vector2.new(0.5, 0.5),
                 Position = entry.LockPos,
                 Size = UDim2.fromOffset(28, 28),
-                Gradient = ColorSequence.new(rgb(139, 92, 246)),
+                Gradient = ColorSequence.new(rgb(190, 190, 197)),
                 ZIndex = 21,
             })
             entry.ChipScale = make("UIScale", {Scale = 0}, chip)
@@ -3522,7 +3524,7 @@ function Library:CreateWindow(options)
             tab:Select()
         end)
 
-        local elementGradient = ColorSequence.new(rgb(24, 22, 34))
+        local elementGradient = ColorSequence.new(rgb(25, 25, 28))
         local NORMAL = {BackgroundTransparency = 0.08}
         local HOVER = {BackgroundTransparency = 0}
 
@@ -3606,7 +3608,7 @@ function Library:CreateWindow(options)
             local clip = make("Frame", {Name = "Clip", BackgroundTransparency = 1, ClipsDescendants = true, Size = UDim2.new(1, 0, 0, 0), LayoutOrder = 2}, holder)
             local body = make("Frame", {Name = "Body", BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y}, clip)
             local layout = make("UIListLayout", {Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder}, body)
-            make("UIPadding", {PaddingLeft = UDim.new(0, 10), PaddingTop = UDim.new(0, 6)}, body)
+            make("UIPadding", {PaddingTop = UDim.new(0, 6)}, body)
             local settling, token = false, 0
             local function targetHeight()
                 return open and (layout.AbsoluteContentSize.Y + 6) or 0
@@ -3616,6 +3618,7 @@ function Library:CreateWindow(options)
                 tween(head, {BackgroundColor3 = open and Theme.ElementHover or Theme.Surface}, 0.2)
                 token += 1
                 local mine = token
+                clip.ClipsDescendants = true
                 if animate then
                     settling = true
                     tween(clip, {Size = UDim2.new(1, 0, 0, targetHeight())}, 0.28, Style.Quint)
@@ -3623,10 +3626,12 @@ function Library:CreateWindow(options)
                         if mine == token then
                             settling = false
                             clip.Size = UDim2.new(1, 0, 0, targetHeight())
+                            clip.ClipsDescendants = not open
                         end
                     end)
                 else
                     clip.Size = UDim2.new(1, 0, 0, targetHeight())
+                    clip.ClipsDescendants = not open
                 end
             end
             layout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
@@ -3810,7 +3815,7 @@ function Library:CreateWindow(options)
                 Text = tostring(opts.Description or ""),
                 TextSize = 13,
                 Font = Fonts.Body,
-                TextColor3 = rgb(237, 235, 245),
+                TextColor3 = rgb(242, 242, 244),
                 TextWrapped = true,
                 TextXAlignment = Enum.TextXAlignment.Left,
                 TextYAlignment = Enum.TextYAlignment.Top,
@@ -4031,7 +4036,7 @@ function Library:CreateWindow(options)
                 Position = UDim2.new(1, -16, 0.5, 0),
                 Size = UDim2.fromOffset(54, 28),
                 Radius = PILL,
-                Tint = rgb(24, 22, 34),
+                Tint = rgb(25, 25, 28),
                 Alpha = 0.05,
                 RimTransparency = 0.6,
                 Gloss = false,
@@ -4107,7 +4112,7 @@ function Library:CreateWindow(options)
                 Position = UDim2.new(0, 22, 0, barY),
                 Size = UDim2.new(1, -44, 0, 10),
                 Radius = PILL,
-                Tint = rgb(24, 22, 34),
+                Tint = rgb(25, 25, 28),
                 Alpha = 0.05,
                 RimTransparency = 0.7,
                 Gloss = false,
@@ -4216,7 +4221,7 @@ function Library:CreateWindow(options)
                 Position = UDim2.new(1, -8, 0.5, 0),
                 Size = UDim2.new(boxRatio, -16, 0, 32),
                 Radius = PILL,
-                Tint = rgb(24, 22, 34),
+                Tint = rgb(25, 25, 28),
                 Alpha = 0.04,
                 RimTransparency = 0.6,
                 Gloss = false,
@@ -4311,7 +4316,7 @@ function Library:CreateWindow(options)
                 Position = UDim2.new(1, -14, 0.5, 0),
                 Size = UDim2.fromOffset(98, 30),
                 Radius = PILL,
-                Tint = rgb(24, 22, 34),
+                Tint = rgb(25, 25, 28),
                 Alpha = 0.04,
                 RimTransparency = 0.55,
                 GlossHeight = 0.46,
@@ -4444,7 +4449,7 @@ function Library:CreateWindow(options)
                     Position = UDim2.fromOffset(12, collapsed + 2),
                     Size = UDim2.new(1, -24, 0, 34),
                     Radius = PILL,
-                    Tint = rgb(24, 22, 34),
+                    Tint = rgb(25, 25, 28),
                     Alpha = 0.04,
                     RimTransparency = 0.65,
                     Gloss = false,
@@ -4983,7 +4988,7 @@ function Library:CreateWindow(options)
             ZIndex = 2,
         }, orbRoot)
         round(orb, PILL)
-        make("UIGradient", {Color = ColorSequence.new(rgb(24, 22, 34)), Rotation = 60}, orb)
+        make("UIGradient", {Color = ColorSequence.new(rgb(25, 25, 28)), Rotation = 60}, orb)
         local orbStroke = outline(orb, Theme.AccentLight, 0.35, math.clamp(size * 0.045, 1.25, 2))
 
         local source = config.Image or options.Logo
@@ -5208,8 +5213,13 @@ function Library:CreateWindow(options)
     end)
 
     local tagX = 58 + math.ceil(measureWidth(options.Title or "Window", 15, Fonts.Heading)) + 12
+    local tagDivider
     function window:Tag(config)
         config = config or {}
+        if not tagDivider then
+            tagDivider = make("Frame", {Name = "TagDivider", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(tagX - 4, TOP / 2), Size = UDim2.fromOffset(1, 18), BackgroundColor3 = Theme.Stroke, BorderSizePixel = 0}, topbar)
+            tagX = tagX + 10
+        end
         local color = config.Color or Theme.Accent
         local text = tostring(config.Title or "")
         local hasIcon = config.Icon ~= nil
